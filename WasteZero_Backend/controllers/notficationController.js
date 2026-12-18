@@ -23,7 +23,7 @@ export const getNotifications = async (req, res) => {
 
     const notifications = await Notification.find({ recipient: userId })
       .populate("sender", "firstName lastName email role")
-      // ❌ removed .populate("relatedEvent")
+      // removed .populate("relatedEvent")
       .populate("relatedApplication", "_id status")
       .sort({ createdAt: -1 })
       .skip(skip)
@@ -182,8 +182,8 @@ export const createApplicationStatusNotification = async (statusData) => {
     } = statusData;
 
     const statusMessages = {
-      accepted: `🎉 Your application for "${eventTitle}" was accepted by ${ngoName}`,
-      rejected: `❌ Your application for "${eventTitle}" was rejected.`,
+      accepted: `Your application for "${eventTitle}" was accepted by ${ngoName}`,
+      rejected: `Your application for "${eventTitle}" was rejected.`,
     };
 
     await createNotification({

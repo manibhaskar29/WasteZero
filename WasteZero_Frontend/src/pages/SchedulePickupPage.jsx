@@ -3,7 +3,7 @@ import axios from "axios";
 import EnrollPickupModal from "../components/EnrollPickupModal";
 export default function SchedulePickupPage() {
   const API_URL = import.meta.env.VITE_BACKEND_API_URL;
-  const role = localStorage.getItem("role"); // "user", "ngo", "admin"
+  const role = localStorage.getItem("role");
   const userId = localStorage.getItem("userId"); // logged-in user ID
 
   const [activeTab, setActiveTab] = useState(role === "user" ? "history" : "schedule");

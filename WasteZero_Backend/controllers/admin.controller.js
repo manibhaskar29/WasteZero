@@ -4,7 +4,7 @@ import User from "../models/user.js";
    USER MANAGEMENT
 ---------------------------------------------------*/
 
-// 📌 Get all users
+// Get all users
 export const getAllUsers = async (req, res) => {
   try {
     const users = await User.find({
@@ -17,7 +17,7 @@ export const getAllUsers = async (req, res) => {
 };
 
 
-// 📌 Update user (name, email, role)
+// Update user (name, email, role)
 export const updateUser = async (req, res) => {
   try {
     const { name, email, role } = req.body;
@@ -36,7 +36,7 @@ export const updateUser = async (req, res) => {
   }
 };
 
-// 📌 Suspend / Unsuspend user
+// Suspend / Unsuspend user
 export const suspendUser = async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
@@ -52,7 +52,7 @@ export const suspendUser = async (req, res) => {
   }
 };
 
-// 📌 Delete user (admin)
+// Delete user (admin)
 export const deleteUserAdmin = async (req, res) => {
   try {
     // prevent self-delete
@@ -72,7 +72,7 @@ export const deleteUserAdmin = async (req, res) => {
    NGO MANAGEMENT
 ---------------------------------------------------*/
 
-// 📌 Get all NGOs
+// Get all NGOs
 export const getAllNGOs = async (req, res) => {
   try {
     const ngos = await User.find({ role: "ngo" }).select("-password");
@@ -82,7 +82,7 @@ export const getAllNGOs = async (req, res) => {
   }
 };
 
-// 📌 Approve NGO
+// Approve NGO
 export const approveNGO = async (req, res) => {
   try {
     const ngo = await User.findById(req.params.id);
@@ -98,7 +98,7 @@ export const approveNGO = async (req, res) => {
   }
 };
 
-// 📌 Reject NGO
+// Reject NGO
 export const rejectNGO = async (req, res) => {
   try {
     const ngo = await User.findById(req.params.id);
@@ -114,7 +114,7 @@ export const rejectNGO = async (req, res) => {
   }
 };
 
-// 📌 Disable NGO
+// Disable NGO
 export const disableNGO = async (req, res) => {
   try {
     const ngo = await User.findById(req.params.id);

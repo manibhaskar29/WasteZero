@@ -11,7 +11,7 @@ export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // 🔥 Update token dynamically when user logs in
+  // Update token dynamically when user logs in
   useEffect(() => {
     const updateToken = () => {
       setToken(localStorage.getItem("token"));

@@ -2,7 +2,7 @@
 
 **WasteZero** is a comprehensive environmental impact management platform that connects individuals (volunteers), NGOs, and waste management authorities. It facilitates scheduled waste pickups, environmental cleanup opportunities, and real-time impact tracking. The platform features role-based dashboards, real-time communication, and detailed analytics to promote responsible waste management.
 
-## 🌟 Key Features
+## Key Features
 
 ### Multi-Role Dashboard System
 
@@ -71,7 +71,7 @@
 
 ---
 
-## 🚀 Technology Stack
+## Technology Stack
 
 ### Frontend (Client-Side)
 
@@ -105,7 +105,7 @@
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```bash
 WasteZero/
@@ -219,7 +219,7 @@ WasteZero/
 
 ---
 
-## 🛠️ Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 
@@ -303,7 +303,7 @@ npm run dev
 
 ---
 
-## 🔑 API Endpoints
+## API Endpoints
 
 ### Authentication
 
@@ -341,7 +341,7 @@ npm run dev
 
 ---
 
-## 📊 Database Schema
+## Database Schema
 
 ### User Model
 
@@ -446,7 +446,7 @@ npm run dev
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository.
 2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
@@ -456,7 +456,7 @@ npm run dev
 
 ---
 
-## 📝 License
+## License
 
 This project is licensed under the **MIT License**.
 

@@ -54,7 +54,7 @@ const SignupPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (password !== confirmPassword) { setError("❗ Passwords do not match"); return; }
+    if (password !== confirmPassword) { setError("Passwords do not match"); return; }
     const form = e.target;
     console.log(form.password);
     

@@ -1,5 +1,6 @@
 // components/NotificationBell.jsx
 import { useState } from "react";
+import { Bell } from "lucide-react";
 import { useNotifications } from "../context/NotificationContext";
 
 export default function NotificationBell() {
@@ -16,7 +17,7 @@ export default function NotificationBell() {
         className="relative focus:outline-none"
         onClick={() => setShowPopover(prev => !prev)}
       >
-        🔔
+        <Bell size={20} />
         {unreadCount > 0 && (
           <span className="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full px-1">
             {unreadCount}

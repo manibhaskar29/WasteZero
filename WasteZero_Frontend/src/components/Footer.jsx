@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-green-50 dark:bg-zinc-900 text-gray-800 dark:text-gray-300 border-t border-gray-300 dark:border-zinc-900 py-4 px-10 text-sm">
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center sm:text-left">
-        {/* 🌿 Brand */}
+        {/* Brand */}
         <div>
           <h3 className="text-2xl font-bold text-green-700 dark:text-green-400 mb-2">
             <span className="text-gray-900 dark:text-white">Waste</span>Zero
@@ -16,7 +16,7 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* 🔗 Quick Links */}
+        {/* Quick Links */}
         <div>
           <h4 className="text-lg font-semibold mb-3">Quick Links</h4>
           <ul className="space-y-1">
@@ -43,7 +43,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* 📞 Contact Info */}
+        {/* Contact Info */}
         <div>
           <h4 className="text-lg font-semibold mb-3">Contact</h4>
           <p>
@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* 🌎 Bottom Bar */}
+      {/* Bottom Bar */}
       <div className="text-center text-sm text-gray-600 dark:text-gray-400 border-t border-gray-300 dark:border-gray-700 pt-4 mt-8">
         © 2025 WasteZero. All rights reserved. Making the world cleaner, one
         pickup at a time.

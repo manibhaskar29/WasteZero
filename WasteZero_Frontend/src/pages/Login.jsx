@@ -17,7 +17,7 @@ export default function Login({ onLogin }) {
   // Backend API URL - currently running on port 5173
   const API_URL = import.meta.env.VITE_BACKEND_API_URL || "http://localhost:5173/api";
 
-  /** 🔍 Validation */
+  /** Validation */
   const validate = () => {
     const e = {};
     if (!email) e.email = "Enter your email";
@@ -25,7 +25,7 @@ export default function Login({ onLogin }) {
     return e;
   };
 
-  /** 🔐 Login Handler */
+  /** Login Handler */
   const handleSubmit = async (ev) => {
     ev.preventDefault();
     const e = validate();
@@ -39,7 +39,7 @@ export default function Login({ onLogin }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
-        credentials: "include", // ✅ for cookies if your backend uses them
+        credentials: "include", // for cookies if your backend uses them
       });
 
       const data = await res.json();
@@ -73,7 +73,7 @@ export default function Login({ onLogin }) {
     }
   };
 
-  /** 🌐 OAuth Login (Google / GitHub) */
+  /** OAuth Login (Google / GitHub) */
   const handleOAuthLogin = (provider) => {
     // Redirect to your backend OAuth route
     window.location.href = `${API_URL}/auth/oauth/${provider}`;
@@ -212,7 +212,7 @@ export default function Login({ onLogin }) {
               </button>
             </div>
 
-            {/* ✅ FIXED Submit Button */}
+            {/* FIXED Submit Button */}
             <button
               type="submit"
               disabled={loading}

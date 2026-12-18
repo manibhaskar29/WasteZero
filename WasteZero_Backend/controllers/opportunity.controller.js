@@ -41,7 +41,7 @@ export const createOpportunity = async (req, res) => {
       createdBy: ngoId,
     });
 
-    // 🔔 CREATE NOTIFICATION FOR ALL USERS
+    // CREATE NOTIFICATION FOR ALL USERS
     await createNewEventNotification({
       eventId: op._id,
       eventTitle: op.title,
@@ -68,7 +68,7 @@ export const createOpportunity = async (req, res) => {
 export const updateOpportunity = async (req, res) => {
   try {
     const op = await Opportunity.findOneAndUpdate(
-      { _id: req.params.id, createdBy: req.user.sub }, // ✅ use req.params.id and req.user.id
+      { _id: req.params.id, createdBy: req.user.sub }, // use req.params.id and req.user.id
       req.body,
       { new: true }
     );

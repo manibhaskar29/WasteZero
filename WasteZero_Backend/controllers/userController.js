@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import User from "../models/user.js";
 
-/** 🧍‍♂️ Get current user */
+/** Get current user */
 export const getCurrentUser = async (req, res) => {
   try {
     const user = await User.findById(req.user.sub).select("-password");
@@ -13,7 +13,7 @@ export const getCurrentUser = async (req, res) => {
   }
 };
 
-/** ✏️ Update current user */
+/** Update current user */
 export const updateCurrentUser = async (req, res) => {
   try {
     const allowedUpdates = [
@@ -42,7 +42,7 @@ export const updateCurrentUser = async (req, res) => {
   }
 };
 
-/** 🔐 Change password */
+/** Change password */
 export const changeUserPassword = async (req, res) => {
   const { currentPassword, newPassword } = req.body;
 
@@ -66,7 +66,7 @@ export const changeUserPassword = async (req, res) => {
   }
 };
 
-/** 🗑 Delete account */
+/** Delete account */
 export const deleteUser = async (req, res) => {
   try {
     const userId = req.user.sub;

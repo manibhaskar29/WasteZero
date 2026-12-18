@@ -11,7 +11,7 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "1h";
 const FRONTEND = process.env.FRONTEND_URL || "http://localhost:3000";
 
-/** 🔐 Helper to issue JWT token */
+/** Helper to issue JWT token */
 function issueJwt(user) {
   return jwt.sign(
     { sub: user._id.toString(), role: user.role, email: user.email },
@@ -20,7 +20,7 @@ function issueJwt(user) {
   );
 }
 
-/** 🧾 SEND OTP FOR SIGNUP */
+/** SEND OTP FOR SIGNUP */
 export const sendOtp = async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ message: "Email required" });
@@ -41,7 +41,7 @@ export const sendOtp = async (req, res) => {
     res.status(500).json({ message: "Failed to send OTP" });
   }
 };
-/** ✅ VERIFY OTP AND CREATE ACCOUNT */
+/** VERIFY OTP AND CREATE ACCOUNT */
 export const verifyOtpAndSignup = async (req, res) => {
   const { email, otp, token, userData } = req.body;
   if (!email || !otp || !token || !userData)
@@ -94,7 +94,7 @@ export const verifyOtpAndSignup = async (req, res) => {
   }
 };
 
-/** 🔑 LOGIN */
+/** LOGIN */
 export const login = async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password)
@@ -119,7 +119,7 @@ export const login = async (req, res) => {
   }
 };
 
-/** 🔄 FORGOT PASSWORD (Request Reset Link) */
+/** FORGOT PASSWORD (Request Reset Link) */
 export const forgotPassword = async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ message: "Email required" });
@@ -150,7 +150,7 @@ export const forgotPassword = async (req, res) => {
   }
 };
 
-/** ✅ RESET PASSWORD (Complete reset) */
+/** RESET PASSWORD (Complete reset) */
 export const resetPassword = async (req, res) => {
   const { email, token, password } = req.body;
   if (!email || !token || !password)
@@ -176,7 +176,7 @@ export const resetPassword = async (req, res) => {
   }
 };
 
-/** 🧍‍♂️ GET CURRENT USER INFO */
+/** GET CURRENT USER INFO */
 export const getMe = async (req, res) => {
   try {
     const user = await User.findById(req.user.sub).select(

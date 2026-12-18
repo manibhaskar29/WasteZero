@@ -1,5 +1,5 @@
 import React from "react";
-import { X } from "lucide-react";
+import { X, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 export default function EcoOpportunityDetail({ item, onClose }) {
   return (
@@ -17,8 +17,8 @@ export default function EcoOpportunityDetail({ item, onClose }) {
           {item.title}
         </h2>
 
-        <p className="text-gray-600 dark:text-gray-300 mb-4">
-          📍 {item.location}
+        <p className="text-gray-600 dark:text-gray-300 mb-4 flex items-center gap-1">
+          <MapPin size={16} /> {item.location}
         </p>
 
         <p className="text-gray-700 dark:text-gray-200 mb-4">

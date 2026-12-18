@@ -123,7 +123,7 @@ mongoose
     console.log("Connected to MongoDB Atlas");
 
     server.listen(PORT, () =>
-      console.log(`🚀 Server (HTTP + WebSocket) running on port ${PORT}`)
+      console.log(`Server (HTTP + WebSocket) running on port ${PORT}`)
     );
   })
   .catch((err) => {

@@ -17,7 +17,7 @@ export const createPickup = async (req, res) => {
       ...req.body,
     });
 
-    /* ⭐ SEND NOTIFICATION TO ALL ADMINS */
+    /* SEND NOTIFICATION TO ALL ADMINS */
     const admins = await User.find({ role: "admin" }).select("_id");
 
     if (admins.length > 0) {
@@ -92,7 +92,7 @@ export const updatePickup = async (req, res) => {
     pickup.status = req.body.status;
     await pickup.save();
 
-    /* ⭐ SEND NOTIFICATION TO NGO */
+    /* SEND NOTIFICATION TO NGO */
     await Notification.create({
       recipient: pickup.createdBy,
       sender: req.user.sub,
@@ -156,7 +156,7 @@ export const enrollInPickup = async (req, res) => {
 
     await pickup.save();
 
-    /* ⭐ SEND NOTIFICATION TO NGO */
+    /* SEND NOTIFICATION TO NGO */
     await Notification.create({
       recipient: pickup.createdBy,
       sender: req.user.sub,

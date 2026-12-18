@@ -4,6 +4,7 @@ import {
   AreaChart, Area, PieChart, Pie, Tooltip, ResponsiveContainer, Cell, XAxis, YAxis, Legend
 } from "recharts";
 import axios from "axios";
+import { User, Megaphone, Clock, CheckCircle, XCircle, Truck, Recycle, Sprout } from "lucide-react";
 
 export default function NgoDashboard() {
   const API_URL = import.meta.env.VITE_BACKEND_API_URL;
@@ -52,18 +53,18 @@ export default function NgoDashboard() {
 
       {/* Top Stat Cards */}
       <div className="grid md:grid-cols-5 gap-6">
-        <StatCard title="Total Applicants" value={stats.totalApplicants} icon="👤" color="blue" />
-        <StatCard title="Opportunities Posted" value={stats.opportunities} icon="📢" color="purple" />
-        <StatCard title="Pending" value={stats.pending} icon="⏳" color="yellow" />
-        <StatCard title="Approved" value={stats.approved} icon="✅" color="green" />
-        <StatCard title="Rejected" value={stats.rejected} icon="❌" color="red" />
+        <StatCard title="Total Applicants" value={stats.totalApplicants} icon={<User className="w-7 h-7" />} color="blue" />
+        <StatCard title="Opportunities Posted" value={stats.opportunities} icon={<Megaphone className="w-7 h-7" />} color="purple" />
+        <StatCard title="Pending" value={stats.pending} icon={<Clock className="w-7 h-7" />} color="yellow" />
+        <StatCard title="Approved" value={stats.approved} icon={<CheckCircle className="w-7 h-7" />} color="green" />
+        <StatCard title="Rejected" value={stats.rejected} icon={<XCircle className="w-7 h-7" />} color="red" />
       </div>
 
       {/* Pickups and Waste */}
       <div className="grid md:grid-cols-3 gap-6 mt-6">
-        <StatCard title="Total Pickups" value={stats.totalPickups} icon="🚚" color="teal" />
-        <StatCard title="Total Waste Collected" value={`${stats.totalWaste} kg`} icon="♻️" color="green" />
-        <StatCard title="CO₂ Saved" value={`${stats.totalCO2.toFixed(2)} kg`} icon="🌱" color="lime" />
+        <StatCard title="Total Pickups" value={stats.totalPickups} icon={<Truck className="w-7 h-7" />} color="teal" />
+        <StatCard title="Total Waste Collected" value={`${stats.totalWaste} kg`} icon={<Recycle className="w-7 h-7" />} color="green" />
+        <StatCard title="CO₂ Saved" value={`${stats.totalCO2.toFixed(2)} kg`} icon={<Sprout className="w-7 h-7" />} color="lime" />
       </div>
 
       {/* Charts */}

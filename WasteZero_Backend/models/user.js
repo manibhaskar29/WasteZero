@@ -19,10 +19,10 @@ const UserSchema = new mongoose.Schema(
 
     skills: { type: [String], default: [] },
 
-    // ⭐ For leaderboard (your logic)
+    // For leaderboard (your logic)
     totalWasteRecycled: { type: Number, default: 0 },
 
-    // ⭐ Admin Controls
+    // Admin Controls
 
     // 1. USER SUSPENSION
     isSuspended: { type: Boolean, default: false }, // for normal users

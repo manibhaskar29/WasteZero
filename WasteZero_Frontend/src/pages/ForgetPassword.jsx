@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowLeft, Lock, Zap } from "lucide-react";
+import { ArrowLeft, Lock, Zap, Lightbulb } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 const ForgetPassword = () => {
@@ -9,10 +9,10 @@ const ForgetPassword = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  // ✅ API base URL
+  // API base URL
   const API_URL = import.meta.env.VITE_BACKEND_API_URL || "http://localhost:5173/api";
 
-  // ✅ Handle form submission
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -35,22 +35,22 @@ const ForgetPassword = () => {
       setLoading(false);
 
       if (res.ok) {
-        setMessage("✅ Reset link sent! Check your email inbox.");
+        setMessage("Reset link sent! Check your email inbox.");
         setEmail("");
       } else {
-        setError(data.message || "❌ Failed to send reset link.");
+        setError(data.message || "Failed to send reset link.");
       }
     } catch (err) {
       setLoading(false);
-      setError("⚠️ Network error, please try again.");
+      setError("Network error, please try again.");
     }
   };
 
   return (
     <div className="flex flex-col md:flex-row h-screen w-full font-inter bg-green-100 dark:bg-zinc-900 transition-colors">
-      {/* 🌿 Left Section (Form Side) */}
+      {/* Left Section (Form Side) */}
       <div className="flex justify-center items-center w-full md:w-1/2 relative p-6 md:p-10">
-        {/* 🔙 Back Link */}
+        {/* Back Link */}
         <div
           onClick={() => navigate("/")}
           className="absolute top-6 left-6 flex items-center gap-2 text-gray-800 dark:text-gray-300 cursor-pointer hover:text-green-700 dark:hover:text-green-400 transition-colors"
@@ -59,7 +59,7 @@ const ForgetPassword = () => {
           <span className="text-sm font-medium">Back to Home</span>
         </div>
 
-        {/* 🧩 Main Card */}
+        {/* Main Card */}
         <div className="w-full max-w-lg bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 md:p-10 transition-all">
           {/* Logo */}
           <div className="flex items-center justify-center md:justify-start gap-2 mb-6">
@@ -77,7 +77,7 @@ const ForgetPassword = () => {
             Enter your email address and we’ll send you a link to reset your password.
           </p>
 
-          {/* ✅ Success or Error Message */}
+          {/* Success or Error Message */}
           {message && (
             <div className="bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-400 text-sm p-2 rounded mb-3">
               {message}
@@ -111,10 +111,10 @@ const ForgetPassword = () => {
             </button>
           </form>
 
-          {/* 💡 Help Section */}
+          {/* Help Section */}
           <div className="bg-gray-50 dark:bg-zinc-700 border border-gray-200 dark:border-gray-600 rounded-lg shadow-sm p-4 mb-6 text-left transition-all">
             <div className="flex items-center font-semibold mb-2 text-gray-900 dark:text-white">
-              <span className="mr-2">💡</span> Need Help?
+              <Lightbulb className="w-4 h-4 mr-2" /> Need Help?
             </div>
             <ul className="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1">
               <li>Use the email you signed up with</li>
@@ -123,7 +123,7 @@ const ForgetPassword = () => {
             </ul>
           </div>
 
-          {/* 🧭 Signup Link */}
+          {/* Signup Link */}
           <p className="text-sm text-center text-gray-800 dark:text-gray-300">
             Don’t have an account?{" "}
             <Link
@@ -136,7 +136,7 @@ const ForgetPassword = () => {
         </div>
       </div>
 
-      {/* 🌱 Right Section (Info Side) */}
+      {/* Right Section (Info Side) */}
       <div className="hidden md:flex flex-col justify-center items-center w-1/2 bg-green-200 dark:bg-zinc-800 text-center px-8 py-12 transition-colors">
         <div className="bg-green-100 dark:bg-zinc-700 rounded-full p-6 mb-6 flex items-center justify-center shadow-md">
           <Lock className="w-10 h-10 text-green-600 dark:text-green-400" />

@@ -33,7 +33,7 @@ export default function EnrollPickupModal({ pickup, onClose, onSuccess }) {
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
-      // ⭐ Update user data using existing update function
+      // Update user data using existing update function
       await updateUserProfile(res.data.userUpdates);
 
       onSuccess(res.data.pickup);

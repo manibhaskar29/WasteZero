@@ -22,7 +22,7 @@ router.get("/user", authMiddleware, async (req, res) => {
 
 
     /* -----------------------------------------------------
-     * 1️⃣ PICKUPS CREATED BY USER
+     * 1. PICKUPS CREATED BY USER
      ----------------------------------------------------- */
     let totalPickups = enrolledPickupsData.length;
     let totalWaste = 0;
@@ -51,7 +51,7 @@ router.get("/user", authMiddleware, async (req, res) => {
     }));
 
     /* -----------------------------------------------------
-     * 2️⃣ APPLICATION METRICS BY USER
+     * 2. APPLICATION METRICS BY USER
      ----------------------------------------------------- */
     const applications = await Application.find({ userId });
 
@@ -61,7 +61,7 @@ router.get("/user", authMiddleware, async (req, res) => {
     const rejected = applications.filter((a) => a.status === "rejected").length;
 
     /* -----------------------------------------------------
-     * 3️⃣ ENROLLED PICKUPS
+     * 3. ENROLLED PICKUPS
      ----------------------------------------------------- */
 
     const enrolled = await Pickup.find({
@@ -90,7 +90,7 @@ router.get("/user", authMiddleware, async (req, res) => {
 
 
     /* -----------------------------------------------------
-     * 4️⃣ NEXT UPCOMING PICKUP
+     * 4. NEXT UPCOMING PICKUP
      ----------------------------------------------------- */
     const nextPickup = enrolled
       .filter((p) => new Date(p.pickupDate) > new Date())
@@ -106,7 +106,7 @@ router.get("/user", authMiddleware, async (req, res) => {
       : null;
 
     /* -----------------------------------------------------
-     * 5️⃣ MONTHLY CHART (Applications + Pickups)
+     * 5. MONTHLY CHART (Applications + Pickups)
      ----------------------------------------------------- */
     const historyChart = [];
 
@@ -148,7 +148,7 @@ router.get("/user", authMiddleware, async (req, res) => {
     });
 
     /* -----------------------------------------------------
-     * 6️⃣ RECENT ACTIVITY TIMELINE
+     * 6. RECENT ACTIVITY TIMELINE
      ----------------------------------------------------- */
     const recentActivity = [
       ...enrolledPickupsData.map((p) => ({
@@ -201,7 +201,7 @@ router.get("/ngo", authMiddleware, async (req, res) => {
     const ngoId = req.user.sub;
 
     /** ---------------------------------------------------------
-     * 1️⃣ PICKUP METRICS
+     * 1. PICKUP METRICS
      --------------------------------------------------------- */
     const pickups = await Pickup.find({ ngoId });
 
@@ -232,14 +232,14 @@ router.get("/ngo", authMiddleware, async (req, res) => {
     const pickupTrend = Object.entries(monthMap).map(([month, data]) => ({ month, ...data }));
 
     /** ---------------------------------------------------------
-     * 2️⃣ OPPORTUNITY METRICS
+     * 2. OPPORTUNITY METRICS
      --------------------------------------------------------- */
     const opportunities = await Opportunity.find({ createdBy: ngoId });
     const activeOpportunities = opportunities.filter(o => o.status === "active").length;
     const closedOpportunities = opportunities.filter(o => o.status === "closed").length;
 
     /** ---------------------------------------------------------
-     * 3️⃣ APPLICATION METRICS
+     * 3. APPLICATION METRICS
      --------------------------------------------------------- */
     const applications = await Application.find({ ngoId });
 
@@ -263,7 +263,7 @@ router.get("/ngo", authMiddleware, async (req, res) => {
     }));
 
     /** ---------------------------------------------------------
-     * 4️⃣ RECENT PICKUPS
+     * 4. RECENT PICKUPS
      --------------------------------------------------------- */
     const recentPickups = pickups
       .slice(-5)
@@ -326,7 +326,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
     }
 
     // -------------------------------------------------
-    // 1️⃣ BASIC COLLECTIONS
+    // 1. BASIC COLLECTIONS
     // -------------------------------------------------
     const pickups = await Pickup.find();
     const users = await User.find();
@@ -334,7 +334,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
     const opportunities = await Opportunity.find();
 
     // -------------------------------------------------
-    // 2️⃣ ENVIRONMENTAL METRICS
+    // 2. ENVIRONMENTAL METRICS
     // -------------------------------------------------
     const totalPickups = pickups.length;
     const totalWaste = pickups.reduce((s, p) => s + (p.quantityKg || 0), 0);
@@ -354,7 +354,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
     }));
 
     // -------------------------------------------------
-    // 3️⃣ MONTHLY PICKUP TREND (last 6 months)
+    // 3. MONTHLY PICKUP TREND (last 6 months)
     // -------------------------------------------------
     const monthlyStats = {};
     pickups.forEach((p) => {
@@ -370,7 +370,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
     }));
 
     // -------------------------------------------------
-    // 4️⃣ USER GROWTH (last 7 users)
+    // 4. USER GROWTH (last 7 users)
     // -------------------------------------------------
     const userGrowth = users.slice(-7).map((u) => ({
       date: new Date(u.createdAt).toLocaleDateString(),
@@ -378,7 +378,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
     }));
 
     // -------------------------------------------------
-    // 5️⃣ TOP NGOs (Based on waste collected)
+    // 5. TOP NGOs (Based on waste collected)
     // -------------------------------------------------
     const ngoPerformanceMap = {};
 
@@ -404,7 +404,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
 
 
     // -------------------------------------------------
-    // 6️⃣ TOP USERS (Based on total waste generated)
+    // 6. TOP USERS (Based on total waste generated)
     // -------------------------------------------------
     const topUsers = await User.find({ role: "user" })
       .sort({ totalWasteRecycled: -1 }) // descending order
@@ -421,7 +421,7 @@ router.get("/admin", authMiddleware, async (req, res) => {
 
 
     // -------------------------------------------------
-    // 🔥 FINAL RESPONSE
+    // FINAL RESPONSE
     // -------------------------------------------------
     res.json({
       counts: {

@@ -48,7 +48,7 @@ function AppContent() {
   const location = useLocation();
   const { fetchNotifications } = useNotifications();
 
-  /** 🔐 Initial auth state check */
+  /** Initial auth state check */
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
@@ -60,13 +60,13 @@ function AppContent() {
     setAuthChecked(true);
   }, []);
 
-  /** 🌙 Dark mode toggle */
+  /** Dark mode toggle */
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
     localStorage.setItem('darkMode', darkMode);
   }, [darkMode]);
 
-  /** 🔐 Login handler */
+  /** Login handler */
   const handleLogin = (token) => {
     localStorage.setItem("token", token);
     setIsAuthenticated(true);
@@ -74,7 +74,7 @@ function AppContent() {
     fetchNotifications();
   };
 
-  /** 🔐 Logout handler */
+  /** Logout handler */
   const handleLogout = () => {
     setIsAuthenticated(false);
     localStorage.clear();

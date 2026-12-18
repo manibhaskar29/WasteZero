@@ -7,7 +7,7 @@ import User from "../models/user.js";
 const BACKEND = process.env.BACKEND_URL || "http://localhost:5173";
 const OAUTH_CALLBACK_BASE = `${BACKEND}/api/auth/oauth/callback`;
 
-// 🔹 Google Strategy (Optional - only if credentials are provided)
+// Google Strategy (Optional - only if credentials are provided)
 if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   passport.use(
     new GoogleStrategy.Strategy(
@@ -35,12 +35,12 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
       }
     )
   );
-  console.log("✅ Google OAuth strategy enabled");
+  console.log("Google OAuth strategy enabled");
 } else {
-  console.log("⚠️  Google OAuth disabled - credentials not found");
+  console.log("Google OAuth disabled - credentials not found");
 }
 
-// 🔹 GitHub Strategy (Optional - only if credentials are provided)
+// GitHub Strategy (Optional - only if credentials are provided)
 if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
   passport.use(
     new GitHubStrategy.Strategy(
@@ -68,9 +68,9 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
       }
     )
   );
-  console.log("✅ GitHub OAuth strategy enabled");
+  console.log("GitHub OAuth strategy enabled");
 } else {
-  console.log("⚠️  GitHub OAuth disabled - credentials not found");
+  console.log("GitHub OAuth disabled - credentials not found");
 }
 
 passport.serializeUser((user, done) => {

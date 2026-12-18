@@ -54,15 +54,15 @@ const ResetPassword = () => {
       setLoading(false);
 
       if (res.ok) {
-        setMessage("✅ Password reset successful!");
+        setMessage("Password reset successful!");
 
         setTimeout(() => navigate("/login"), 1500);
       } else {
-        setError(data.message || "❌ Failed to reset password.");
+        setError(data.message || "Failed to reset password.");
       }
     } catch (err) {
       setLoading(false);
-      setError("⚠️ Network error.");
+      setError("Network error.");
     }
   };
 

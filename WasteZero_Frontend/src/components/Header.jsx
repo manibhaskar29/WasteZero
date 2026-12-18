@@ -25,7 +25,7 @@ export default function Header({
       bg-white/70 dark:bg-zinc-900/80 transition-all duration-300 ${hasSidebar ? "left-64 w-[calc(100%-16rem)]" : "left-0 w-full"
         }`}
     >
-      {/* 🧩 Logo Section */}
+      {/* Logo Section */}
       {!isAuthenticated ? (
         <div
           onClick={() => navigate("/")}
@@ -43,7 +43,7 @@ export default function Header({
         </div>
       )}
 
-      {/* 🌙 Action Buttons */}
+      {/* Action Buttons */}
       <div className="flex items-center gap-4">
         {/* Theme Toggle */}
         <button

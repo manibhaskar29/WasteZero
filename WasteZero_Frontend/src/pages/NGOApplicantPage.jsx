@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { MapPin } from "lucide-react";
 
 export default function NgoApplicantsPage() {
   const [apps, setApps] = useState([]);
@@ -73,7 +74,7 @@ export default function NgoApplicantsPage() {
               </span>
             </p>
 
-            <p className="mt-1 text-gray-700 dark:text-gray-300">📍 {a.location}</p>
+            <p className="mt-1 text-gray-700 dark:text-gray-300 flex items-center gap-1"><MapPin size={14} /> {a.location}</p>
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Email: {a.email}
             </p>

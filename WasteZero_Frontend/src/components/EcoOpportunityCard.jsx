@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { MapPin } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { fetchCurrentUser } from "../api/user.api";
 import { fetchUserApplications } from "../api/user.api"; // function to fetch user's applications
@@ -86,8 +87,8 @@ export default function EcoOpportunityCard({ item, onView }) {
         {item.title}
       </h2>
 
-      <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-        📍 {item.location}
+      <p className="text-sm text-gray-600 dark:text-gray-400 mb-2 flex items-center gap-1">
+        <MapPin size={14} /> {item.location}
       </p>
 
       <p className="text-gray-700 dark:text-gray-300 mb-3 line-clamp-3">

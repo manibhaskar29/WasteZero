@@ -3,7 +3,7 @@ import axios from "axios";
 
 const API_URL = import.meta.env.VITE_BACKEND_API_URL || "http://localhost:5173/api/auth";
 
-// ✅ Get current user info
+// Get current user info
 export const fetchCurrentUser = async () => {
   try {
     // Get JWT from localStorage
@@ -25,7 +25,7 @@ export const fetchCurrentUser = async () => {
   }
 };
 
-// ✅ Update user profile (address, phone, etc.)
+// Update user profile (address, phone, etc.)
 export const updateUserProfile = async (data) => {
   const token = localStorage.getItem("token");
   const res = await axios.put(`${API_URL}/auth/me`, data, {
@@ -34,7 +34,7 @@ export const updateUserProfile = async (data) => {
   return res.data;
 };
 
-// ✅ Change user password
+// Change user password
 export const changeUserPassword = async ({ currentPassword, newPassword }) => {
   const token = localStorage.getItem("token");
   const res = await axios.put(
@@ -47,7 +47,7 @@ export const changeUserPassword = async ({ currentPassword, newPassword }) => {
   return res.data;
 };
 
-// ✅ Delete current user account
+// Delete current user account
 export const deleteUserAccount = async () => {
   const token = localStorage.getItem("token");
   console.log("Token:", token);

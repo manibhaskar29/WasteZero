@@ -13,7 +13,7 @@ export default function requireAuth(req, res, next) {
     if (payload.isSuspended) {
       return res.status(403).json({ message: "Account suspended" });
     }
-    req.user = payload;  // ⬅ stores user: { id, role }
+    req.user = payload;  // stores user: { id, role }
     next();
   } catch (err) {
     console.error("JWT verification failed:", err);

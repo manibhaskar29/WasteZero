@@ -82,7 +82,7 @@ export default function LandingPage({ onLogin }) {
     },
   ];
 
-  // ✅ Handle navigation to login (or dashboard if already signed in)
+  // Handle navigation to login (or dashboard if already signed in)
   const handleGetStarted = () => {
     if (onLogin) {
       onLogin();
@@ -93,7 +93,7 @@ export default function LandingPage({ onLogin }) {
 
   return (
     <div className="h-screen w-full pt-16">
-      {/* 🌍 Hero Section */}
+      {/* Hero Section */}
       <section
         className="flex flex-col items-center justify-center text-center px-6 py-10 bg-green-100 dark:bg-zinc-800 snap-start transition-colors"
         style={{ minHeight: sectionHeight }}
@@ -111,7 +111,7 @@ export default function LandingPage({ onLogin }) {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 mb-10">
-          {/* ✅ Navigates to login */}
+          {/* Navigates to login */}
           <button
             onClick={() => navigate("/login")}
             className="flex items-center justify-center gap-2 px-6 py-3 bg-green-700 text-white rounded-xl hover:bg-green-800 transition"
@@ -133,7 +133,7 @@ export default function LandingPage({ onLogin }) {
         </div>
       </section>
 
-      {/* ♻️ Waste Categories Section */}
+      {/* Waste Categories Section */}
       <section
         className="flex items-center justify-center bg-green-100 dark:bg-zinc-800 snap-start transition-colors"
         style={{ minHeight: sectionHeight }}
@@ -165,7 +165,7 @@ export default function LandingPage({ onLogin }) {
         </section>
       </section>
 
-      {/* ⚙️ How It Works Section */}
+      {/* How It Works Section */}
       <section
         className="flex items-center justify-center bg-green-100 dark:bg-zinc-800 snap-start transition-colors"
         style={{ minHeight: sectionHeight }}
@@ -197,7 +197,7 @@ export default function LandingPage({ onLogin }) {
         </div>
       </section>
 
-      {/* 🚀 Features Section */}
+      {/* Features Section */}
       <section
         className="flex items-center justify-center bg-green-100 dark:bg-zinc-800 snap-start transition-colors"
         style={{ minHeight: sectionHeight }}
@@ -229,7 +229,7 @@ export default function LandingPage({ onLogin }) {
         </div>
       </section>
 
-      {/* 🌱 Call to Action Section */}
+      {/* Call to Action Section */}
       <section
         className="flex flex-col items-center justify-center bg-green-100 dark:bg-zinc-800 snap-start transition-colors"
         style={{ minHeight: sectionHeight }}

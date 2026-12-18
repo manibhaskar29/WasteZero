@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
+import { MessageSquare, Check } from "lucide-react";
 // services you already provided
 import { connectSocket, disconnectSocket, on, off, emit, socket } from "../services/socket";
 import {
@@ -438,7 +439,7 @@ export default function ChatPage() {
                       {msg.time ? new Date(msg.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}
                     </span>
                     {msg.sender === "me" && (
-                      <span className="text-[10px] text-gray-500 dark:text-gray-400 ml-1">{msg.status === "sending" ? "🕓" : "✓"}</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400 ml-1 inline-flex items-center">{msg.status === "sending" ? "..." : <Check size={12} />}</span>
                     )}
                   </div>
                 </div>
@@ -462,7 +463,7 @@ export default function ChatPage() {
           </>
         ) : (
           <div className="flex flex-col items-center justify-center flex-1 text-gray-400">
-            <div className="text-6xl mb-4">💬</div>
+            <MessageSquare className="w-14 h-14 mb-4" />
             <p className="text-lg">Select a user to start chatting</p>
           </div>
         )}

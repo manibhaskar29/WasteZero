@@ -4,6 +4,7 @@ import {
   AreaChart, Area, PieChart, Pie, Tooltip, ResponsiveContainer, Cell, XAxis, YAxis, Legend
 } from "recharts";
 import axios from "axios";
+import { Users, Building2, Truck, Recycle, Sprout } from "lucide-react";
 
 export default function AdminDashboard() {
   const API_URL = import.meta.env.VITE_BACKEND_API_URL;
@@ -58,7 +59,7 @@ export default function AdminDashboard() {
           ? data.recentPickups
           : [],
 
-        // ⭐ FIXED: CORRECT KEYS
+        // FIXED: CORRECT KEYS
         topUsers: Array.isArray(data.performance?.topUsers)
           ? data.performance.topUsers
           : [],
@@ -78,11 +79,11 @@ export default function AdminDashboard() {
 
       {/* Top Stats */}
       <div className="grid md:grid-cols-5 gap-6">
-        <StatCard title="Total Users" value={stats.users} icon="👥" color="blue" />
-        <StatCard title="NGOs Registered" value={stats.ngos} icon="🏢" color="purple" />
-        <StatCard title="Total Pickups" value={stats.pickups} icon="🚚" color="teal" />
-        <StatCard title="Total Waste" value={`${stats.totalWaste} kg`} icon="♻️" color="green" />
-        <StatCard title="CO₂ Saved" value={`${Number(stats.co2).toFixed(2)} kg`} icon="🌱" color="lime" />
+        <StatCard title="Total Users" value={stats.users} icon={<Users className="w-7 h-7" />} color="blue" />
+        <StatCard title="NGOs Registered" value={stats.ngos} icon={<Building2 className="w-7 h-7" />} color="purple" />
+        <StatCard title="Total Pickups" value={stats.pickups} icon={<Truck className="w-7 h-7" />} color="teal" />
+        <StatCard title="Total Waste" value={`${stats.totalWaste} kg`} icon={<Recycle className="w-7 h-7" />} color="green" />
+        <StatCard title="CO₂ Saved" value={`${Number(stats.co2).toFixed(2)} kg`} icon={<Sprout className="w-7 h-7" />} color="lime" />
       </div>
 
       {/* Charts */}

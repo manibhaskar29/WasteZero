@@ -4,6 +4,7 @@ import {
   AreaChart, Area, PieChart, Pie, Cell, Tooltip, ResponsiveContainer , XAxis , YAxis ,Legend
 } from "recharts";
 import axios from "axios";
+import { Truck, Recycle, Sprout, FileText, Users } from "lucide-react";
 
 export default function UserDashboard() {
   const API_URL = import.meta.env.VITE_BACKEND_API_URL;
@@ -67,11 +68,11 @@ const applicationData = [
 
         {/* Stat Cards */}
         <div className="grid md:grid-cols-3 gap-6">
-            <StatCard title="Total Pickups" value={stats.totalPickups} icon="🚚" color="green" />
-            <StatCard title="Waste Recycled" value={`${stats.totalWaste} kg`} icon="♻️" color="teal" />
-            <StatCard title="CO₂ Saved" value={`${stats.co2.toFixed(2)} Kg`} icon="🌱" color="lime" />
-            <StatCard title="Applications" value={stats.totalApplications} icon="📝" color="blue" />
-            <StatCard title="Enrolled Pickups" value={stats.totalEnrollments} icon="👥" color="purple" />
+            <StatCard title="Total Pickups" value={stats.totalPickups} icon={<Truck className="w-7 h-7" />} color="green" />
+            <StatCard title="Waste Recycled" value={`${stats.totalWaste} kg`} icon={<Recycle className="w-7 h-7" />} color="teal" />
+            <StatCard title="CO₂ Saved" value={`${stats.co2.toFixed(2)} Kg`} icon={<Sprout className="w-7 h-7" />} color="lime" />
+            <StatCard title="Applications" value={stats.totalApplications} icon={<FileText className="w-7 h-7" />} color="blue" />
+            <StatCard title="Enrolled Pickups" value={stats.totalEnrollments} icon={<Users className="w-7 h-7" />} color="purple" />
         </div>
 
 
